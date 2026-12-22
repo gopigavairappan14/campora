@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fees – Campora</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<nav id="nav"></nav>
+<main><h1>Fee structure</h1>
+<p>Amounts are per year. Please confirm with the accounts office before paying.</p>
+<div id="out"></div></main>
+<script src="js/common.js"></script>
+<script src="js/chat.js"></script>
+<script>
+(async () => {
+  buildNav();
+  const rows = await api('/api/info/fees');
+  out.innerHTML = table([
+    ['Course','course'], ['Year','year'], ['Quota','quota'],
+    ['Tuition','tuition', rs], ['Other fees','other_fees', rs],
+    ['Total','total', (v, r) => '<b>' + rs(r.tuition + r.other_fees) + '</b>']
+  ], rows);
+})();
+</script>
+</body></html>

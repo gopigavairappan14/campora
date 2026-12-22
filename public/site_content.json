@@ -1,0 +1,29 @@
+{
+  "brand": "Campora",
+  "tagline": "Your college questions, answered instantly.",
+ "nav": [
+  {"label":"Home","href":"index.html"},
+  {"label":"College","href":"college.html"},
+  {"label":"Fees","href":"fees.html"},
+  {"label":"Hostel","href":"hostel.html"},
+  {"label":"Transport","href":"transport.html"},
+  {"label":"Syllabus","href":"syllabus.html"},
+  {"label":"Contact","href":"contact.html"}
+],
+ 
+  "hero": {
+    "title": "New to campus or already studying here? Ask us anything.",
+    "subtitle": "Fees, hostel, food, syllabus, exams and more, answered any time of day.",
+    "primaryButton": "Ask the assistant",
+    "secondaryButton": "Contact admission office"
+  },
+  "assistant": {
+    "name": "Campora Assistant",
+    "greeting": "Hi, I'm Campora. Ask me about fees, hostel, food, syllabus or exams.",
+    "placeholder": "Type your question…",
+    "notFound": "I don't have this yet, so I've sent it to the staff. You'll see their reply here.",
+    "loginPrompt": "Please log in so staff can reply to your question."
+  },
+  "footer": {"copyright": "© 2026 SNS College of Engineering", "links": ["Privacy","Terms","Help"]},
+  "theme": {"primary":"#0F766E","dark":"#12263A","accent":"#E8A33D","background":"#EEF3F7"}
+}

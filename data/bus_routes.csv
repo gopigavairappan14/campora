@@ -1,0 +1,6 @@
+route_no,start,main_stops,arrival_at_college,departure,fee_per_year,verified
+R1,Gandhipuram,"Gandhipuram, Ukkadam, Podanur, Eachanari",8:15 AM,4:45 PM,[ADD],no
+R2,Singanallur,"Singanallur, Peelamedu, Hopes College",8:10 AM,4:45 PM,[ADD],no
+R3,Saravanampatti,"Saravanampatti, Vilankurichi, Peelamedu",8:20 AM,4:45 PM,[ADD],no
+R4,Mettupalayam,"Mettupalayam, Annur, Saravanampatti",8:00 AM,4:50 PM,[ADD],no
+R5,Pollachi,"Pollachi, Kinathukadavu, Podanur",7:45 AM,5:00 PM,[ADD],no

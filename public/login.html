@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login – Campora</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<nav id="nav"></nav>
+<main><form class="form card" id="f">
+  <h2 style="margin-top:0">Login</h2>
+  <label for="email">Email</label><input id="email" type="email" required>
+  <label for="password">Password</label><input id="password" type="password" required>
+  <button class="btn">Login</button>
+  <div id="msg" class="msg-err"></div>
+  <p>New student? <a href="register.html">Create an account</a></p>
+</form></main>
+<script src="js/common.js"></script>
+<script src="js/chat.js"></script>
+<script>
+buildNav();
+f.onsubmit = async e => {
+  e.preventDefault();
+  const r = await api('/api/auth/login', 'POST', { email: email.value, password: password.value });
+  if (r.error) return (msg.textContent = r.error);
+  location.href = 'index.html';
+};
+</script>
+</body></html>

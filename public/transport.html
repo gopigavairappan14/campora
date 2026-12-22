@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transport – Campora</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<nav id="nav"></nav>
+<main><h1>College bus routes</h1><div id="out"></div></main>
+<script src="js/common.js"></script>
+<script src="js/chat.js"></script>
+<script>
+(async () => {
+  buildNav();
+  out.innerHTML = table([['Route','route_no'], ['Starts from','start'], ['Main stops','main_stops'], ['Reaches college','arrival_at_college'], ['Leaves college','departure'], ['Fee / year','fee_per_year']], await api('/api/info/bus_routes'));
+})();
+</script>
+</body></html>

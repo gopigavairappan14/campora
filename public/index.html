@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campora – College Helpdesk</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<nav id="nav"></nav>
+<section class="hero"><h1 id="ht"></h1><p id="hs"></p>
+  <a class="btn acc" href="#" id="ask"></a> <a class="btn light" href="contact.html" id="hc"></a></section>
+<main>
+  <h2>Quick links</h2>
+  <div class="grid">
+    <a class="card" href="fees.html"><div class="ic">💰</div><h3>Fees</h3>Fee structure and payment</a>
+    <a class="card" href="hostel.html"><div class="ic">🏠</div><h3>Hostel & Food</h3>Rooms, costs, mess menu</a>
+    <a class="card" href="college.html"><div class="ic">🎓</div><h3>Departments</h3>Courses and facilities</a>
+    <a class="card" href="contact.html"><div class="ic">📞</div><h3>Contact</h3>Admission office and more</a>
+  </div>
+  <h2>Announcements</h2><div id="ann" class="grid"></div>
+  <h2>Campus facilities</h2><div id="fac" class="grid"></div>
+</main>
+<footer id="ft"></footer>
+<script src="js/common.js"></script>
+<script src="js/chat.js"></script>
+<script>
+(async () => {
+  buildNav();
+  const c = await fetch('/site_content.json').then(r => r.json());
+  ht.textContent = c.hero.title; hs.textContent = c.hero.subtitle;
+  ask.textContent = c.hero.primaryButton; hc.textContent = c.hero.secondaryButton;
+  ft.textContent = c.footer.copyright;
+  ask.onclick = e => { e.preventDefault(); const b = document.getElementById('cb'); if (b) b.click(); };
+  const a = await api('/api/info/announcements');
+  ann.innerHTML = a.reverse().map(x => `<div class="card"><h3>${x.title}</h3><p>${x.body}</p><small>${x.date}</small></div>`).join('');
+  const f = await api('/api/info/facilities');
+  fac.innerHTML = f.map(x => `<div class="card"><div class="ic">${x.icon}</div><h3>${x.name}</h3>${x.description}</div>`).join('');
+})();
+</script>
+</body></html>

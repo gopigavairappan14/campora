@@ -1,0 +1,10 @@
+const express = require('express'), session = require('express-session'), path = require('path');
+const app = express();
+app.use(express.json());
+app.use(session({ secret: 'change-this-to-a-long-random-text', resave: false, saveUninitialized: false, cookie: { maxAge: 8 * 60 * 60 * 1000 } }));
+app.use(express.static(path.join(__dirname, 'public')));
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/chat', require('./routes/chat'));
+app.use('/api/staff', require('./routes/staff'));
+app.use('/api/info', require('./routes/info'));
+app.listen(3000, () => console.log('Open http://localhost:3000'));

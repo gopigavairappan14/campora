@@ -1,0 +1,8 @@
+block,room_type,sharing,ac,fee_per_year,mess_fee_per_year,seats_available,verified
+Boys Block A,Standard,4,No,40000,30000,[ADD],no
+Boys Block A,Standard,3,No,48000,30000,[ADD],no
+Boys Block B,Premium,2,No,60000,30000,[ADD],no
+Boys Block B,Premium,2,Yes,80000,30000,[ADD],no
+Girls Block A,Standard,4,No,40000,30000,[ADD],no
+Girls Block A,Standard,3,No,48000,30000,[ADD],no
+Girls Block B,Premium,2,Yes,80000,30000,[ADD],no

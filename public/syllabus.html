@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus – Campora</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<nav id="nav"></nav>
+<main><h1>Syllabus</h1>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+  <select id="d" style="padding:10px"></select>
+  <select id="s" style="padding:10px"></select>
+</div><br><div id="out"></div></main>
+<script src="js/common.js"></script>
+<script src="js/chat.js"></script>
+<script>
+(async () => {
+  buildNav();
+  const all = await api('/api/info/syllabus');
+  const uniq = a => [...new Set(a)];
+  d.innerHTML = uniq(all.map(x => x.department)).map(x => `<option>${x}</option>`).join('');
+  function sems() { s.innerHTML = uniq(all.filter(x => x.department === d.value).map(x => x.semester)).map(x => `<option value="${x}">Semester ${x}</option>`).join(''); show(); }
+  function show() {
+    out.innerHTML = table([['Code','course_code'], ['Course','course_name'], ['Credits','credits']],
+      all.filter(x => x.department === d.value && x.semester === s.value));
+  }
+  d.onchange = sems; s.onchange = show; sems();
+})();
+</script>
+</body></html>

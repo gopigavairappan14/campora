@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostel and Food – Campora</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<nav id="nav"></nav>
+<main><h1>Hostel and Food</h1>
+<h2>Rooms and costs</h2><div id="rooms"></div>
+<h2>Weekly mess menu</h2><div id="menu"></div>
+<p>Items marked * are non-veg.</p></main>
+<script src="js/common.js"></script>
+<script src="js/chat.js"></script>
+<script>
+(async () => {
+  buildNav();
+  const rooms = await api('/api/info/hostel_rooms');
+  document.getElementById('rooms').innerHTML = table([
+    ['Block','block'], ['Type','room_type'], ['Sharing','sharing', v => v + ' persons'], ['AC','ac'],
+    ['Room fee / year','fee_per_year', rs], ['Mess fee / year','mess_fee_per_year', rs],
+    ['Total / year','t', (v, r) => '<b>' + rs(r.fee_per_year + r.mess_fee_per_year) + '</b>'],
+    ['Seats','seats_available']
+  ], rooms);
+  const menu = await api('/api/info/mess_menu');
+  document.getElementById('menu').innerHTML = table([
+    ['Day','day'], ['Breakfast','breakfast'], ['Lunch','lunch'], ['Snacks','snacks'], ['Dinner','dinner']
+  ], menu);
+})();
+</script>
+</body></html>

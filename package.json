@@ -1,0 +1,21 @@
+{
+  "name": "campora",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.0.3",
+    "csv-parse": "^7.0.3",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "fuse.js": "^7.5.0"
+  }
+}

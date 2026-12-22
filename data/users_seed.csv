@@ -1,0 +1,4 @@
+name,email,password_plain,role,roll_no,department,year,phone,verified
+Admin User,admin@college.edu,Admin@123,admin,,,,,no
+Staff Demo,staff@college.edu,Staff@123,staff,,AIDS,,,no
+Student Demo,student@college.edu,Student@123,student,21AD001,AIDS,3,9999999999,no

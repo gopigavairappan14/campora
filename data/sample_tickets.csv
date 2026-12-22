@@ -1,0 +1,4 @@
+user_id,question,category,status,reply,answered_by,answered_at
+3,Is there a bus from Avinashi road?,Transport,open,,,
+3,Can I get a duplicate hall ticket?,Exams,done,"Yes, apply at the exam cell with a request letter.",2,2026-10-06 11:30
+3,Is the canteen open on Sundays?,Food,open,,,

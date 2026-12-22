@@ -1,0 +1,12 @@
+department,regulation,semester,course_code,course_name,credits,note,verified
+AIDS,R2021,1,HS3151,Professional English I,3,CHECK against official syllabus,no
+AIDS,R2021,1,MA3151,Matrices and Calculus,4,,no
+AIDS,R2021,1,PH3151,Engineering Physics,3,,no
+AIDS,R2021,1,CY3151,Engineering Chemistry,3,,no
+AIDS,R2021,1,GE3151,Problem Solving and Python Programming,3,,no
+AIDS,R2021,1,GE3152,Heritage of Tamils,1,,no
+AIDS,R2021,2,HS3251,Professional English II,2,,no
+AIDS,R2021,2,MA3251,Statistics and Numerical Methods,4,,no
+AIDS,R2021,2,GE3251,Engineering Graphics,4,,no
+AIDS,R2021,2,GE3252,Tamils and Technology,1,,no
+AIDS,R2021,3,[ADD],[ADD from official syllabus for sem 3-8],[ADD],,no

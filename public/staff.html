@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff dashboard – Campora</title><link rel="stylesheet" href="css/style.css">
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:9px;cursor:pointer;font:600 14px inherit}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sec{display:none}.sec.on{display:block}
+.stat b{font-size:30px;color:var(--pri);display:block}
+textarea,.sec input{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit;margin:4px 0}
+.tk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sm{padding:5px 12px;font-size:13px}.red{background:#B42318}
+</style></head>
+<body>
+<nav id="nav"></nav>
+<main>
+<h1>Staff dashboard</h1>
+<div class="tabs" id="tabs">
+  <button data-t="ov" class="on">Overview</button>
+  <button data-t="lg">Login activity</button>
+  <button data-t="tk">Open questions</button>
+  <button data-t="fq">FAQ manager</button>
+  <button data-t="an">Announcements</button>
+  <button data-t="us">Users (admin)</button>
+</div>
+
+<div class="sec on" id="ov"><div class="grid" id="stats"></div></div>
+<div class="sec" id="lg"><div id="logs"></div></div>
+<div class="sec" id="tk"><div id="tickets"></div></div>
+
+<div class="sec" id="fq">
+  <div class="card"><h3>Add FAQ</h3>
+    <input id="nc" placeholder="Category (Fees, Hostel…)">
+    <input id="nq" placeholder="Question">
+    <input id="nk" placeholder="Keywords separated by |  (example: hostel fee|room rent)">
+    <textarea id="na" rows="3" placeholder="Answer shown to students"></textarea>
+    <button class="btn" id="addf">Add</button>
+  </div><br><div id="faqs"></div>
+</div>
+
+<div class="sec" id="an">
+  <div class="card"><h3>Post announcement</h3>
+    <input id="at" placeholder="Title">
+    <textarea id="ab" rows="3" placeholder="Message"></textarea>
+    <button class="btn" id="posta">Post</button> <span id="am" class="msg-ok"></span>
+  </div>
+</div>
+
+<div class="sec" id="us">
+  <div class="card"><h3>Create staff account</h3>
+    <input id="un" placeholder="Name">
+    <input id="ue" placeholder="Email">
+    <input id="up" type="password" placeholder="Password (8+ characters)">
+    <input id="ud" placeholder="Department">
+    <select id="ur" style="padding:9px"><option>staff</option><option>admin</option></select>
+    <button class="btn" id="addu">Create</button>
+  </div><br><div id="ulist"></div>
+</div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/chat.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+(async () => {
+  const u = await buildNav();
+  if (!u || u.role === 'student') return (location.href = 'login.html');
+  loadStats();
+})();
+
+$('tabs').onclick = e => {
+  const t = e.target.dataset.t; if (!t) return;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b === e.target));
+  document.querySelectorAll('.sec').forEach(s => s.classList.toggle('on', s.id === t));
+  ({ ov: loadStats, lg: loadLogs, tk: loadTickets, fq: loadFaqs, us: loadUsers }[t] || (() => {}))();
+};
+
+async function loadStats() {
+  const s = await api('/api/staff/stats');
+  const pct = s.questions ? Math.round(s.answered / s.questions * 100) : 0;
+  $('stats').innerHTML = [['Open questions', s.open], ['Answered by staff', s.done], ['Questions asked', s.questions], ['AI answered', pct + '%'], ['Students', s.students]]
+    .map(x => `<div class="card stat"><b>${x[1]}</b>${x[0]}</div>`).join('');
+}
+
+async function loadLogs() {
+  const r = await api('/api/staff/logs');
+  $('logs').innerHTML = table([['Name','name'], ['Email','email'], ['Role','role'], ['Action','action', v => v === 'login' ? '🟢 Login' : '🔴 Logout'], ['Time','time']], r);
+}
+
+async function loadTickets() {
+  const r = await api('/api/staff/tickets?status=open');
+  if (!r.length) return ($('tickets').innerHTML = '<div class="card">No open questions. 🎉</div>');
+  $('tickets').innerHTML = r.map(t => `<div class="tk"><b>#${t.id}</b> ${esc(t.name)} (${esc(t.roll_no || '-')}) <small>${esc(t.created_at)}</small>
+    <p><b>${esc(t.question)}</b></p>
+    <textarea id="r${t.id}" rows="2" placeholder="Write your reply"></textarea>
+    <div class="row2"><label><input type="checkbox" id="s${t.id}" style="width:auto"> Save to AI knowledge</label>
+    <input id="c${t.id}" value="General" style="width:140px" placeholder="Category">
+    <input id="k${t.id}" placeholder="Keywords: word1|word2" style="flex:1;min-width:160px">
+    <button class="btn sm" data-reply="${t.id}">Send reply</button></div></div>`).join('');
+}
+$('tickets').onclick = async e => {
+  const id = e.target.dataset.reply; if (!id) return;
+  const r = await api(`/api/staff/tickets/${id}/reply`, 'POST', { reply: $('r' + id).value, save: $('s' + id).checked, keywords: $('k' + id).value, category: $('c' + id).value });
+  if (r.error) return alert(r.error);
+  loadTickets();
+};
+
+let FAQS = [];
+async function loadFaqs() {
+  FAQS = await api('/api/staff/faqs');
+  $('faqs').innerHTML = table([['Category','category'], ['Question','question'], ['Keywords','keywords'], ['','id', v => `<button class="btn sm" data-edit="${v}">Edit</button> <button class="btn sm red" data-del="${v}">Delete</button>`]], FAQS);
+}
+$('faqs').onclick = async e => {
+  const d = e.target.dataset;
+  if (d.del && confirm('Delete this FAQ?')) { await api('/api/staff/faqs/' + d.del, 'DELETE'); loadFaqs(); }
+  if (d.edit) {
+    const f = FAQS.find(x => x.id == d.edit);
+    const question = prompt('Question', f.question); if (question === null) return;
+    const keywords = prompt('Keywords (separate with |)', f.keywords); if (keywords === null) return;
+    const answer = prompt('Answer', f.answer); if (answer === null) return;
+    await api('/api/staff/faqs/' + f.id, 'PUT', { category: f.category, question, keywords, answer }); loadFaqs();
+  }
+};
+$('addf').onclick = async () => {
+  const r = await api('/api/staff/faqs', 'POST', { category: $('nc').value, question: $('nq').value, keywords: $('nk').value, answer: $('na').value });
+  if (r.error) return alert(r.error);
+  ['nc','nq','nk','na'].forEach(i => $(i).value = ''); loadFaqs();
+};
+
+$('posta').onclick = async () => {
+  const r = await api('/api/staff/announcements', 'POST', { title: $('at').value, body: $('ab').value });
+  if (r.error) return alert(r.error);
+  $('at').value = ''; $('ab').value = ''; $('am').textContent = 'Posted! It now shows on the home page.';
+};
+
+async function loadUsers() {
+  const r = await api('/api/staff/users');
+  if (r.error) return ($('ulist').innerHTML = '<div class="card">Only an admin can manage accounts.</div>');
+  $('ulist').innerHTML = table([['Name','name'], ['Email','email'], ['Role','role'], ['','id', v => `<button class="btn sm" data-pw="${v}">Reset password</button> <button class="btn sm red" data-rm="${v}">Delete</button>`]], r);
+}
+$('ulist').onclick = async e => {
+  const d = e.target.dataset;
+  if (d.pw) { const p = prompt('New password (8+ characters)'); if (!p) return; const r = await api('/api/staff/users/' + d.pw + '/password', 'POST', { password: p }); alert(r.error || 'Password changed'); }
+  if (d.rm && confirm('Delete this account?')) { const r = await api('/api/staff/users/' + d.rm, 'DELETE'); if (r.error) alert(r.error); loadUsers(); }
+};
+$('addu').onclick = async () => {
+  const r = await api('/api/staff/users', 'POST', { name: $('un').value, email: $('ue').value, password: $('up').value, department: $('ud').value, role: $('ur').value });
+  if (r.error) return alert(r.error);
+  ['un','ue','up','ud'].forEach(i => $(i).value = ''); loadUsers();
+};
+</script>
+</body></html>

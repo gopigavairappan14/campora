@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact – Campora</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<nav id="nav"></nav>
+<main><h1>Contact us</h1>
+<div class="card"><h3 id="n"></h3><p id="a"></p><p id="p"></p><div id="map"></div></div>
+<h2>Offices</h2><div id="out"></div></main>
+<script src="js/common.js"></script>
+<script src="js/chat.js"></script>
+<script>
+(async () => {
+  buildNav();
+  const ci = await api('/api/info/college_info');
+  const g = k => (ci.find(x => x.key === k) || {}).value || '';
+  n.textContent = g('name'); a.textContent = '📍 ' + g('address');
+  p.innerHTML = '📞 ' + g('main_phone') + '<br>✉️ ' + g('main_email');
+  if (g('map_link').startsWith('http')) map.innerHTML = `<a class="btn" href="${g('map_link')}" target="_blank">Open in Google Maps</a>`;
+  out.innerHTML = table([['Office','office'], ['Contact person','person'], ['Phone','phone'], ['Email','email'], ['Location','location'], ['Timings','timings']], await api('/api/info/contacts'));
+})();
+</script>
+</body></html>

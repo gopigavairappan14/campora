@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile – Campora</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<nav id="nav"></nav>
+<main><form class="form card" id="f">
+  <h2 style="margin-top:0">My profile</h2>
+  <label for="name">Name</label><input id="name" required>
+  <label for="phone">Phone</label><input id="phone">
+  <label>Email</label><input id="email" disabled>
+  <label>Roll number</label><input id="roll" disabled>
+  <label>Department / Year</label><input id="dy" disabled>
+  <label>Role</label><input id="role" disabled>
+  <button class="btn">Save changes</button>
+  <div id="msg" class="msg-ok"></div>
+</form></main>
+<script src="js/common.js"></script>
+<script src="js/chat.js"></script>
+<script>
+(async () => {
+  const u = await buildNav();
+  if (!u) return (location.href = 'login.html');
+  name.value = u.name; phone.value = u.phone || ''; email.value = u.email;
+  roll.value = u.roll_no || '-'; dy.value = (u.department || '-') + ' / Year ' + (u.year || '-'); role.value = u.role;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    await api('/api/auth/profile', 'PUT', { name: name.value, phone: phone.value });
+    msg.textContent = 'Saved!';
+  };
+})();
+</script>
+</body></html>
